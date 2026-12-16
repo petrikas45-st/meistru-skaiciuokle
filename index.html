@@ -145,10 +145,10 @@ let kaleduCtx=null,kaleduTimer=null;
 function grotiKaledas(){
  if(kaleduTimer){clearInterval(kaleduTimer);kaleduTimer=null;return}
  kaleduCtx=kaleduCtx||new (window.AudioContext||window.webkitAudioContext)();
- let notes=[659,659,659,659,659,659,659,784,523,587,659,698,698,698,698,659,659,659,659,587,587,659,587,784];
+ let notes=[392,440,392,330,392,440,392,330,587,587,494,523,523,392,440,392,330,440,440,523,494,440,392,440,392,330,440,440,523,494,440,392,440,392,330,587,587,698,587,494,523,659,523,392,523,494,440,392];
  let i=0;
- function playNote(){let o=kaleduCtx.createOscillator(),g=kaleduCtx.createGain();o.type='sine';o.frequency.value=notes[i%notes.length];g.gain.value=0.15;o.connect(g);g.connect(kaleduCtx.destination);o.start();o.stop(kaleduCtx.currentTime+0.35);i++}
- playNote();kaleduTimer=setInterval(playNote,380);
+ function playNote(){let o=kaleduCtx.createOscillator(),g=kaleduCtx.createGain();o.type='sine';o.frequency.value=notes[i%notes.length];g.gain.value=0.08;o.connect(g);g.connect(kaleduCtx.destination);o.start();o.stop(kaleduCtx.currentTime+0.7);i++}
+ playNote();kaleduTimer=setInterval(playNote,750);
 }
 </script>
 
