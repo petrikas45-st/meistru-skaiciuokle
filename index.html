@@ -32,7 +32,7 @@ footer{text-align:center;padding:24px;color:#666}
 </head>
 <body>
 <header><h1>Meistrų skaičiuoklė</h1><p>Dažai, gipsas, laminatas, plytelės, betonas, tapetai ir grindys vienoje vietoje</p></header>
-<nav style="text-align:center;padding:18px"><a href="apie.html">Apie</a> <a href="dazu-gidas.html">Dažų gidas</a> <a href="laminato-gidas.html">Laminato gidas</a> <a href="plyteliu-gidas.html">Plytelių gidas</a> <a href="gipso-gidas.html">Gipso gidas</a> <a href="privatumas.html">Privatumas</a> <a href="kontaktai.html">Kontaktai</a></nav>
+<nav style="text-align:center;padding:18px"><a href="apie.html">Apie</a> <a href="dazu-gidas.html">Dažų gidas</a> <a href="laminato-gidas.html">Laminato gidas</a> <a href="plyteliu-gidas.html">Plytelių gidas</a> <a href="gipso-gidas.html">Gipso gidas</a> <a href="betono-gidas.html">Betono gidas</a> <a href="tapetu-gidas.html">Tapetų gidas</a> <a href="grindu-gidas.html">Grindų gidas</a> <a href="poliu-gidas.html">Polių gidas</a> <a href="privatumas.html">Privatumas</a> <a href="kontaktai.html">Kontaktai</a></nav>
 <main>
 <section class="card"><h2>🎨 Dažai</h2>
 <label>Plotas, m²<input id="dazai-plotas" type="number" min="0" step="0.01" value="20"></label>
@@ -73,6 +73,13 @@ footer{text-align:center;padding:24px;color:#666}
 <label>Plotas, m²<input id="grindys-plotas" type="number" min="0" step="0.01" value="20"></label>
 <label>Vienoje pakuotėje, m²<input id="grindys-pakuote" type="number" min="0.01" step="0.01" value="2"></label>
 <button onclick="skaiciuotiGrindis()">Skaičiuoti</button><label>Pakuotės kaina, €<input id="grindys-kaina" type="number" min="0" step="0.01" value="0"></label><div class="result" id="grindys-rez"></div></section>
+
+<section class="card"><h2>🕳️ Gręžtiniai poliai</h2>
+<label>Polio skersmuo, cm<input id="poliai-skersmuo" type="number" min="1" step="1" value="30"></label>
+<label>Gylis, m<input id="poliai-gylis" type="number" min="0.1" step="0.1" value="1.5"></label>
+<label>Polių skaičius<input id="poliai-skaicius" type="number" min="1" step="1" value="10"></label>
+<label>Kubinio metro kaina, €<input id="poliai-kaina" type="number" min="0" step="0.01" value="0"></label>
+<button onclick="skaiciuotiPolius()">Skaičiuoti</button><div class="result" id="poliai-rez"></div></section>
 </main>
 <section class="card" style="max-width:1000px;margin:0 auto 20px"><h2>Reklama</h2><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1462567261580029" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script><p><small>Šioje svetainėje gali būti reklama ir partnerių nuorodos. Jei pirksite per partnerio nuorodą, galime gauti komisinį atlygį, o jums kaina nesikeičia.</small></p></section>
 <footer>© 2026 Meistrų skaičiuoklė – Petras</footer>
@@ -88,6 +95,7 @@ function skaiciuotiLaminata(){const p=skaicius('laminatas-plotas'),pak=skaicius(
  rodyti('laminatas-rez',p>0&&pak>0?'Reikia laminato pakuočių: '+Math.ceil(p*1.1/pak)+' (su 10 % atsarga).'+kaina('laminatas',Math.ceil(p*1.1/pak)):'Įvesk teisingus skaičius.');}
 function skaiciuotiPlyteles(){const p=skaicius('plyteles-plotas'),d=skaicius('plyteles-deze');
  rodyti('plyteles-rez',p>0&&d>0?'Reikia plytelių dėžių: '+Math.ceil(p*1.1/d)+' (su 10 % atsarga).'+kaina('plyteles',Math.ceil(p*1.1/d)):'Įvesk teisingus skaičius.');}
+function skaiciuotiPolius(){const d=skaicius('poliai-skersmuo')/100,g=skaicius('poliai-gylis'),n=skaicius('poliai-skaicius');const v=Math.PI*Math.pow(d/2,2)*g*n*1.1;rodyti('poliai-rez',d>0&&g>0&&n>0?'Reikės betono: apie '+v.toFixed(2)+' m³ (su 10 % atsarga).'+kaina('poliai',v):'Įvesk teisingus skaičius.');}
 function atnaujintiPaieska(){const q=encodeURIComponent(document.getElementById('paieska').value.trim());
  document.getElementById('parduotuvės').innerHTML=
  '<a target="_blank" rel="noopener" href="https://www.senukai.lt/search?q='+q+'">Senukai</a>'+
@@ -96,7 +104,7 @@ function atnaujintiPaieska(){const q=encodeURIComponent(document.getElementById(
  '<a target="_blank" rel="noopener" href="https://www.topocentras.lt/search?q='+q+'">Topo Centras</a>';}
 document.getElementById('paieska').addEventListener('input',atnaujintiPaieska);
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
-skaiciuotiDazus();skaiciuotiGipsa();skaiciuotiLaminata();skaiciuotiPlyteles();skaiciuotiBetona();skaiciuotiTapetus();skaiciuotiGrindis();atnaujintiPaieska();
+skaiciuotiDazus();skaiciuotiGipsa();skaiciuotiLaminata();skaiciuotiPlyteles();skaiciuotiBetona();skaiciuotiTapetus();skaiciuotiGrindis();skaiciuotiPolius();atnaujintiPaieska();
 </script>
 </body>
 </html>
