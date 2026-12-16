@@ -141,9 +141,17 @@ const anekdotai=["Meistras sako: „Čia penkių minučių darbas.“ Po trijų 
 </script>
 <script>
 for(let i=0;i<40;i++){let f=document.createElement('div');f.className='snowflake';f.textContent='❄';f.style.left=Math.random()*100+'vw';f.style.fontSize=(10+Math.random()*20)+'px';f.style.animationDuration=(5+Math.random()*8)+'s';f.style.animationDelay=(-Math.random()*8)+'s';document.body.appendChild(f)}
-function grotiKaledas(){let a=document.getElementById('kaledu-muzika');if(a.paused){a.play()}else{a.pause()}}
+let kaleduCtx=null,kaleduTimer=null;
+function grotiKaledas(){
+ if(kaleduTimer){clearInterval(kaleduTimer);kaleduTimer=null;return}
+ kaleduCtx=kaleduCtx||new (window.AudioContext||window.webkitAudioContext)();
+ let notes=[659,659,659,659,659,659,659,784,523,587,659,698,698,698,698,659,659,659,659,587,587,659,587,784];
+ let i=0;
+ function playNote(){let o=kaleduCtx.createOscillator(),g=kaleduCtx.createGain();o.type='sine';o.frequency.value=notes[i%notes.length];g.gain.value=0.15;o.connect(g);g.connect(kaleduCtx.destination);o.start();o.stop(kaleduCtx.currentTime+0.35);i++}
+ playNote();kaleduTimer=setInterval(playNote,380);
+}
 </script>
-<audio id="kaledu-muzika" loop src="https://cdn.pixabay.com/audio/2022/11/25/audio_946b4a4193.mp3"></audio>
+
 <button onclick="grotiKaledas()" style="position:fixed;bottom:16px;right:16px;z-index:10000">🎄 Muzika / Music</button>
 </body>
 </html>
