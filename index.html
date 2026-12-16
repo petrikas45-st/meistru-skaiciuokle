@@ -2,189 +2,69 @@
 <html lang="lt">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Meistrų Skaičiuoklės – Statybos ir Technika</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meistrų skaičiuoklė</title>
 <style>
-body { margin:0; font-family:Arial; background:#f4f4f4; color:#222; }
-header { background:#222; padding:15px 20px; color:white; box-shadow:0 3px 10px rgba(0,0,0,0.3); }
-h1 { margin:0; font-size:28px; }
-.container { max-width:1100px; margin:auto; padding:20px; }
-
-.grid {
-    display:grid;
-    grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
-    gap:20px;
-}
-
-.card {
-    background:white;
-    padding:25px;
-    border-radius:12px;
-    box-shadow:0 3px 10px rgba(0,0,0,0.1);
-    transition:0.3s;
-    cursor:pointer;
-}
-.card:hover {
-    transform:translateY(-6px);
-    box-shadow:0 6px 18px rgba(0,0,0,0.2);
-}
-.icon { font-size:40px; margin-bottom:10px; }
-
-.search-box {
-    background:white;
-    padding:20px;
-    border-radius:12px;
-    box-shadow:0 3px 10px rgba(0,0,0,0.1);
-    margin-bottom:25px;
-}
-input {
-    width:100%;
-    padding:12px;
-    border-radius:6px;
-    border:1px solid #ccc;
-    font-size:16px;
-}
-ul { line-height:1.8; }
+body{margin:0;font-family:Arial,sans-serif;background:#f4f4f4;color:#222}
+header{background:#222;color:#fff;padding:24px;text-align:center}
+main{max-width:1000px;margin:auto;padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 3px 12px rgba(0,0,0,.12)}
+label{display:block;margin-top:14px;font-weight:bold}
+input{width:100%;box-sizing:border-box;padding:12px;margin-top:6px;border:1px solid #bbb;border-radius:8px;font-size:16px}
+button{margin-top:16px;padding:12px 20px;border:0;border-radius:8px;background:#ff7b00;color:#fff;font-size:16px;cursor:pointer}
+.result{margin-top:16px;font-size:18px;font-weight:bold}
+a{display:inline-block;margin:6px 8px 0 0;color:#d95f00}
+footer{text-align:center;padding:24px;color:#666}
 </style>
 </head>
-
 <body>
+<header><h1>Meistrų skaičiuoklė</h1><p>Dažai, gipsas, laminatas ir plytelės vienoje vietoje</p></header>
+<main>
+<section class="card"><h2>🎨 Dažai</h2>
+<label>Plotas, m²<input id="dazai-plotas" type="number" min="0" step="0.01" value="20"></label>
+<label>Vienas litras dengia, m²<input id="dazai-dengimas" type="number" min="0.1" step="0.1" value="10"></label>
+<label>Sluoksnių skaičius<input id="dazai-sluoksniai" type="number" min="1" step="1" value="2"></label>
+<button onclick="skaiciuotiDazus()">Skaičiuoti</button><div class="result" id="dazai-rez"></div></section>
 
-<header>
-    <h1>Meistrų Skaičiuoklės</h1>
-</header>
+<section class="card"><h2>📐 Gipsas</h2>
+<label>Plotas, m²<input id="gipsas-plotas" type="number" min="0" step="0.01" value="20"></label>
+<label>Vieno lapo plotas, m²<input id="gipsas-lapas" type="number" min="0.01" step="0.01" value="3"></label>
+<button onclick="skaiciuotiGipsa()">Skaičiuoti</button><div class="result" id="gipsas-rez"></div></section>
 
-<div class="container">
+<section class="card"><h2>🪵 Laminatas</h2>
+<label>Grindų plotas, m²<input id="laminatas-plotas" type="number" min="0" step="0.01" value="20"></label>
+<label>Vienoje pakuotėje, m²<input id="laminatas-pakuote" type="number" min="0.01" step="0.01" value="2.2"></label>
+<button onclick="skaiciuotiLaminata()">Skaičiuoti</button><div class="result" id="laminatas-rez"></div></section>
 
-    <!-- Automatinė paieška -->
-    <div class="search-box">
-        <h2>Greita paieška</h2>
-        <p>Įvesk bet kokį modelį (telefoną, kompiuterį, statybinę medžiagą) ir atsidaryk kainas.</p>
-        <input id="quick" type="text" placeholder="Pvz.: Samsung S26 Ultra, Lenovo Legion, dažai, laminatas">
-        <ul>
-            <li><a id="varle" target="_blank" rel="noopener noreferrer">Varle</a></li>
-            <li><a id="topo" target="_blank" rel="noopener noreferrer">Topo Centras</a></li>
-            <li><a id="senukai" target="_blank" rel="noopener noreferrer">Senukai</a></li>
-            <li><a id="kilobaitas" target="_blank" rel="noopener noreferrer">Kilobaitas</a></li>
-            <li><a id="telia" target="_blank" rel="noopener noreferrer">Telia</a></li>
-            <li><a id="bite" target="_blank" rel="noopener noreferrer">Bitė</a></li>
+<section class="card"><h2>🧱 Plytelės</h2>
+<label>Plotas, m²<input id="plyteles-plotas" type="number" min="0" step="0.01" value="20"></label>
+<label>Vienoje dėžėje, m²<input id="plyteles-deze" type="number" min="0.01" step="0.01" value="1.5"></label>
+<button onclick="skaiciuotiPlyteles()">Skaičiuoti</button><div class="result" id="plyteles-rez"></div></section>
 
-            <!-- Naujos parduotuvės -->
-            <li><a id="elektromarkt" target="_blank" rel="noopener noreferrer">Elektromarkt</a></li>
-            <li><a id="avitela" target="_blank" rel="noopener noreferrer">Avitela</a></li>
-            <li><a id="skytech" target="_blank" rel="noopener noreferrer">Skytech</a></li>
-            <li><a id="mobililinija" target="_blank" rel="noopener noreferrer">Mobili linija</a></li>
-            <li><a id="smartdeal" target="_blank" rel="noopener noreferrer">SmartDeal</a></li>
-        </ul>
-    </div>
-
-    <!-- Kortelės -->
-    <div class="grid">
-
-        <div class="card" onclick="location.href='dazai.html'">
-            <div class="icon">🎨</div>
-            <h3>Dažai</h3>
-            <p>Sienų ir lubų dažų skaičiavimas.</p>
-        </div>
-
-        <div class="card" onclick="location.href='gipsas.html'">
-            <div class="icon">📐</div>
-            <h3>Gipsas</h3>
-            <p>GKP lapų kiekio skaičiavimas.</p>
-        </div>
-
-        <div class="card" onclick="location.href='laminatas.html'">
-            <div class="icon">🪵</div>
-            <h3>Laminatas</h3>
-            <p>Laminato pakuočių kiekio skaičiavimas.</p>
-        </div>
-
-        <div class="card" onclick="location.href='plyteles.html'">
-            <div class="icon">🧱</div>
-            <h3>Plytelės</h3>
-            <p>Dėžių kiekio skaičiavimas ir parduotuvės.</p>
-        </div>
-
-        <div class="card" onclick="location.href='kompiuteriai.html'">
-            <div class="icon">💻</div>
-            <h3>Kompiuteriai</h3>
-            <p>Kainų palyginimas iš kelių parduotuvių.</p>
-        </div>
-
-        <div class="card" onclick="location.href='telefonai.html'">
-            <div class="icon">📱</div>
-            <h3>Telefonai</h3>
-            <p>Flagmanų ir kitų modelių kainų palyginimas.</p>
-        </div>
-
-    </div>
-
-    <!-- TOP 5 pigiausi -->
-    <div class="card">
-        <h2>TOP 5 pigiausi šiandien</h2>
-        <ul>
-            <li>📱 Xiaomi Redmi 13 – nuo 129€</li>
-            <li>📱 Samsung A15 – nuo 149€</li>
-            <li>💻 Lenovo IdeaPad 3 – nuo 299€</li>
-            <li>💻 Acer Aspire 3 – nuo 329€</li>
-            <li>📱 Realme C55 – nuo 159€</li>
-        </ul>
-    </div>
-
-    <!-- TOP 5 brangiausi -->
-    <div class="card">
-        <h2>TOP 5 brangiausi šiandien</h2>
-        <ul>
-            <li>💻 MSI Titan GT77 – nuo 4999€</li>
-            <li>💻 MacBook Pro M3 Max – nuo 3999€</li>
-            <li>📱 iPhone 16 Pro Max 1TB – nuo 1999€</li>
-            <li>📱 Samsung S26 Ultra Titanium – nuo 1699€</li>
-            <li>💻 Asus ROG Strix Scar 18 – nuo 3499€</li>
-        </ul>
-    </div>
-
-    <!-- Kainų kritimai -->
-    <div class="card">
-        <h2>Kainų kritimai</h2>
-        <ul>
-            <li>⬇ Samsung S25 Ultra – -80€</li>
-            <li>⬇ Lenovo Legion 7 – -120€</li>
-            <li>⬇ Xiaomi 13 Pro – -100€</li>
-            <li>⬇ MacBook Air M2 – -70€</li>
-            <li>⬇ Asus TUF A15 – -50€</li>
-        </ul>
-    </div>
-
-</div>
-
-<footer>© 2026 Meistrų Skaičiuoklės – Petras</footer>
-
+<section class="card"><h2>🔎 Prekės paieška</h2>
+<label>Ko ieškai?<input id="paieska" type="text" placeholder="Pvz.: laminatas, dažai, telefonas"></label>
+<div id="parduotuvės"></div></section>
+</main>
+<footer>© 2026 Meistrų skaičiuoklė – Petras</footer>
 <script>
-function encode(q){ return encodeURIComponent(q.trim()); }
-
-function updateQuick() {
-    const q = document.getElementById('quick').value;
-    const e = encode(q || '');
-
-    document.getElementById('varle').href = 'https://www.varle.lt/paieska/?q=' + e;
-    document.getElementById('topo').href = 'https://www.topocentras.lt/search?q=' + e;
-    document.getElementById('senukai').href = 'https://www.senukai.lt/search?q=' + e;
-    document.getElementById('kilobaitas').href = 'https://www.kilobaitas.lt/search.aspx?Search=' + e;
-    document.getElementById('telia').href = 'https://www.telia.lt/prekes/paieska?q=' + e;
-    document.getElementById('bite').href = 'https://www.bite.lt/telefonai?q=' + e;
-
-    // Naujos parduotuvės
-    document.getElementById('elektromarkt').href = 'https://www.elektromarkt.lt/search?q=' + e;
-    document.getElementById('avitela').href = 'https://avitela.lt/paieska?q=' + e;
-    document.getElementById('skytech').href = 'https://www.skytech.lt/search/?q=' + e;
-    document.getElementById('mobililinija').href = 'https://mobililinija.lt/paieska?q=' + e;
-    document.getElementById('smartdeal').href = 'https://smartdeal.lt/search?q=' + e;
-}
-
-document.getElementById('quick').addEventListener('input', updateQuick);
-updateQuick();
+function skaicius(id){return parseFloat(document.getElementById(id).value.replace(',','.'));}
+function rodyti(id,tekstas){document.getElementById(id).textContent=tekstas;}
+function skaiciuotiDazus(){const p=skaicius('dazai-plotas'),d=skaicius('dazai-dengimas'),s=skaicius('dazai-sluoksniai');
+ rodyti('dazai-rez',p>0&&d>0&&s>0?'Reikia dažų: '+(p*s/d).toFixed(2)+' L':'Įvesk teisingus skaičius.');}
+function skaiciuotiGipsa(){const p=skaicius('gipsas-plotas'),l=skaicius('gipsas-lapas');
+ rodyti('gipsas-rez',p>0&&l>0?'Reikia GKP lapų: '+Math.ceil(p/l):'Įvesk teisingus skaičius.');}
+function skaiciuotiLaminata(){const p=skaicius('laminatas-plotas'),pak=skaicius('laminatas-pakuote');
+ rodyti('laminatas-rez',p>0&&pak>0?'Reikia laminato pakuočių: '+Math.ceil(p*1.1/pak)+' (su 10 % atsarga)':'Įvesk teisingus skaičius.');}
+function skaiciuotiPlyteles(){const p=skaicius('plyteles-plotas'),d=skaicius('plyteles-deze');
+ rodyti('plyteles-rez',p>0&&d>0?'Reikia plytelių dėžių: '+Math.ceil(p*1.1/d)+' (su 10 % atsarga)':'Įvesk teisingus skaičius.');}
+function atnaujintiPaieska(){const q=encodeURIComponent(document.getElementById('paieska').value.trim());
+ document.getElementById('parduotuvės').innerHTML=
+ '<a target="_blank" rel="noopener" href="https://www.senukai.lt/search?q='+q+'">Senukai</a>'+
+ '<a target="_blank" rel="noopener" href="https://www.ermitazas.lt/paieska?q='+q+'">Ermitažas</a>'+
+ '<a target="_blank" rel="noopener" href="https://www.varle.lt/paieska/?q='+q+'">Varle</a>'+
+ '<a target="_blank" rel="noopener" href="https://www.topocentras.lt/search?q='+q+'">Topo Centras</a>';}
+document.getElementById('paieska').addEventListener('input',atnaujintiPaieska);
+skaiciuotiDazus();skaiciuotiGipsa();skaiciuotiLaminata();skaiciuotiPlyteles();atnaujintiPaieska();
 </script>
-
 </body>
 </html>
