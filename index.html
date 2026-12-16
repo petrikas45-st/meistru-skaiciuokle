@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meistrų skaičiuoklė</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#222222">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1462567261580029" crossorigin="anonymous"></script>
 <style>
 body{margin:0;font-family:Arial,sans-serif;background:#f4f4f4;color:#222}
 header{background:#222;color:#fff;padding:24px;text-align:center}
@@ -45,6 +48,7 @@ footer{text-align:center;padding:24px;color:#666}
 <label>Ko ieškai?<input id="paieska" type="text" placeholder="Pvz.: laminatas, dažai, telefonas"></label>
 <div id="parduotuvės"></div></section>
 </main>
+<section class="card" style="max-width:1000px;margin:0 auto 20px"><h2>Reklama</h2><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1462567261580029" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script><p><small>Šioje svetainėje gali būti reklama ir partnerių nuorodos. Jei pirksite per partnerio nuorodą, galime gauti komisinį atlygį, o jums kaina nesikeičia.</small></p></section>
 <footer>© 2026 Meistrų skaičiuoklė – Petras</footer>
 <script>
 function skaicius(id){return parseFloat(document.getElementById(id).value.replace(',','.'));}
@@ -64,6 +68,7 @@ function atnaujintiPaieska(){const q=encodeURIComponent(document.getElementById(
  '<a target="_blank" rel="noopener" href="https://www.varle.lt/paieska/?q='+q+'">Varle</a>'+
  '<a target="_blank" rel="noopener" href="https://www.topocentras.lt/search?q='+q+'">Topo Centras</a>';}
 document.getElementById('paieska').addEventListener('input',atnaujintiPaieska);
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 skaiciuotiDazus();skaiciuotiGipsa();skaiciuotiLaminata();skaiciuotiPlyteles();atnaujintiPaieska();
 </script>
 </body>
