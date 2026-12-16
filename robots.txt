@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://petrikas45-st.github.io/sitemap.xml
