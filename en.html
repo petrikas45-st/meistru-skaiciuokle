@@ -8,13 +8,16 @@
 <meta property="og:title" content="Renovation Calculator">
 <meta property="og:description" content="How much material you need for renovation and what it costs – in one place.">
 <meta property="og:type" content="website">
+<link rel="alternate" hreflang="lt" href="https://petrikas45-st.github.io/">
+<link rel="alternate" hreflang="en" href="https://petrikas45-st.github.io/en.html">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#222222">
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1462567261580029" crossorigin="anonymous">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1462567261580029" crossorigin="anonymous"></script>
+<script>
 function kaina2(k,q){let el=document.getElementById(k+"-kaina");let pr=el?parseFloat(el.value):0;return pr>0&&q>0?" Cost: about "+(q*pr).toFixed(2)+" €.":""}
-function skaiciuotiBetona(){let a=+document.getElementById("betonas-plotas").value,t=+document.getElementById("betonas-storis").value;document.getElementById("betonas-rez").textContent=a>0&&t>0?"You need about "+(a*t/100*1.05).toFixed(2)+" m³ betono with 5% waste allowance."+kaina2("betonas",a*t/100*1.05):"Enter correct numbers."}
-function skaiciuotiTapetus(){let a=+document.getElementById("tapetai-plotas").value,r=+document.getElementById("tapetai-rulonas").value;document.getElementById("tapetai-rez").textContent=a>0&&r>0?"You need "+Math.ceil(a*1.1/r)+" rulonų with 10% waste allowance."+kaina2("tapetai",Math.ceil(a*1.1/r)):"Enter correct numbers."}
-function skaiciuotiGrindis(){let a=+document.getElementById("grindys-plotas").value,p=+document.getElementById("grindys-pakuote").value;document.getElementById("grindys-rez").textContent=a>0&&p>0?"You need "+Math.ceil(a*1.1/p)+" pakuočių with 10% waste allowance."+kaina2("grindys",Math.ceil(a*1.1/p)):"Enter correct numbers."}
+function skaiciuotiBetona(){let a=+document.getElementById("betonas-plotas").value,t=+document.getElementById("betonas-storis").value;document.getElementById("betonas-rez").textContent=a>0&&t>0?"You need about "+(a*t/100*1.05).toFixed(2)+" m³ of concrete with 5% waste allowance."+kaina2("betonas",a*t/100*1.05):"Enter correct numbers."}
+function skaiciuotiTapetus(){let a=+document.getElementById("tapetai-plotas").value,r=+document.getElementById("tapetai-rulonas").value;document.getElementById("tapetai-rez").textContent=a>0&&r>0?"You need "+Math.ceil(a*1.1/r)+" rolls with 10% waste allowance."+kaina2("tapetai",Math.ceil(a*1.1/r)):"Enter correct numbers."}
+function skaiciuotiGrindis(){let a=+document.getElementById("grindys-plotas").value,p=+document.getElementById("grindys-pakuote").value;document.getElementById("grindys-rez").textContent=a>0&&p>0?"You need "+Math.ceil(a*1.1/p)+" packages with 10% waste allowance."+kaina2("grindys",Math.ceil(a*1.1/p)):"Enter correct numbers."}
 
 </script>
 <style>
@@ -32,95 +35,95 @@ footer{text-align:center;padding:24px;color:#666}
 </head>
 <body>
 <p><a href="index.html">LT</a> | <a href="en.html">EN</a></p>
-<header><h1>Renovation Calculator</h1><p>Paint, gipsas, laminatas, plytelės, betonas, tapetai ir grindys vienoje vietoje</p><p><button onclick="pasidalinti()">📤 Share with a friend</button> <button onclick="spausdinti()">🖨️ Shopping list</button></p></header>
-<nav style="text-align:center;padding:18px"><a href="apie.html">Apie</a> <a href="dazu-gidas.html">Dažų gidas</a> <a href="laminato-gidas.html">Laminato gidas</a> <a href="plyteliu-gidas.html">Plytelių gidas</a> <a href="gipso-gidas.html">Gipso gidas</a> <a href="betono-gidas.html">Betono gidas</a> <a href="tapetu-gidas.html">Tapetų gidas</a> <a href="grindu-gidas.html">Grindų gidas</a> <a href="poliu-gidas.html">Polių gidas</a> <a href="privatumas.html">Privatumas</a> <a href="kontaktai.html">Kontaktai</a></nav>
+<header><h1>Renovation Calculator</h1><p>Paint, plasterboard, laminate, tiles, concrete, wallpaper and flooring in one place</p><p><button onclick="pasidalinti()">📤 Share with a friend</button> <button onclick="spausdinti()">🖨️ Shopping list</button></p></header>
+<nav style="text-align:center;padding:18px"><a href="apie.html">About</a> <a href="dazu-gidas.html">Paint guide (LT)</a> <a href="laminato-gidas.html">Laminate guide (LT)</a> <a href="plyteliu-gidas.html">Tile guide (LT)</a> <a href="gipso-gidas.html">Plasterboard guide (LT)</a> <a href="betono-gidas.html">Concrete guide (LT)</a> <a href="tapetu-gidas.html">Wallpaper guide (LT)</a> <a href="grindu-gidas.html">Flooring guide (LT)</a> <a href="poliu-gidas.html">Pile guide (LT)</a> <a href="privatumas.html">Privacy (LT)</a> <a href="kontaktai.html">Contacts</a></nav>
 <main>
 <section class="card"><h2>🎨 Paint</h2>
 <label>Area, m²<input id="dazai-plotas" type="number" min="0" step="0.01" value="20"></label>
-<label>Vienas litras dengia, m²<input id="dazai-dengimas" type="number" min="0.1" step="0.1" value="10"></label>
-<label>Sluoksnių skaičius<input id="dazai-sluoksniai" type="number" min="1" step="1" value="2"></label>
-<button onclick="skaiciuotiDazus()">Calculate</button><label>Litro kaina, €<input id="dazai-kaina" type="number" min="0" step="0.01" value="0"></label><div class="result" id="dazai-rez"></div></section>
+<label>Coverage per litre, m²<input id="dazai-dengimas" type="number" min="0.1" step="0.1" value="10"></label>
+<label>Number of coats<input id="dazai-sluoksniai" type="number" min="1" step="1" value="2"></label>
+<button onclick="skaiciuotiDazus()">Calculate</button><label>Price per litre, €<input id="dazai-kaina" type="number" min="0" step="0.01" value="0"></label><div class="result" id="dazai-rez"></div></section>
 
 <section class="card"><h2>📐 Plasterboard</h2>
 <label>Area, m²<input id="gipsas-plotas" type="number" min="0" step="0.01" value="20"></label>
-<label>Vieno lapo plotas, m²<input id="gipsas-lapas" type="number" min="0.01" step="0.01" value="3"></label>
-<button onclick="skaiciuotiGipsa()">Calculate</button><label>Lapo kaina, €<input id="gipsas-kaina" type="number" min="0" step="0.01" value="0"></label><div class="result" id="gipsas-rez"></div></section>
+<label>Sheet area, m²<input id="gipsas-lapas" type="number" min="0.01" step="0.01" value="3"></label>
+<button onclick="skaiciuotiGipsa()">Calculate</button><label>Price per sheet, €<input id="gipsas-kaina" type="number" min="0" step="0.01" value="0"></label><div class="result" id="gipsas-rez"></div></section>
 
 <section class="card"><h2>🪵 Laminate</h2>
-<label>Grindų plotas, m²<input id="laminatas-plotas" type="number" min="0" step="0.01" value="20"></label>
-<label>Vienoje pakuotėje, m²<input id="laminatas-pakuote" type="number" min="0.01" step="0.01" value="2.2"></label>
-<button onclick="skaiciuotiLaminata()">Calculate</button><label>Pakuotės kaina, €<input id="laminatas-kaina" type="number" min="0" step="0.01" value="0"></label><div class="result" id="laminatas-rez"></div></section>
+<label>Floor area, m²<input id="laminatas-plotas" type="number" min="0" step="0.01" value="20"></label>
+<label>Coverage per package, m²<input id="laminatas-pakuote" type="number" min="0.01" step="0.01" value="2.2"></label>
+<button onclick="skaiciuotiLaminata()">Calculate</button><label>Price per package, €<input id="laminatas-kaina" type="number" min="0" step="0.01" value="0"></label><div class="result" id="laminatas-rez"></div></section>
 
 <section class="card"><h2>🧱 Tiles</h2>
 <label>Area, m²<input id="plyteles-plotas" type="number" min="0" step="0.01" value="20"></label>
-<label>Vienoje dėžėje, m²<input id="plyteles-deze" type="number" min="0.01" step="0.01" value="1.5"></label>
-<button onclick="skaiciuotiPlyteles()">Calculate</button><label>Dėžės kaina, €<input id="plyteles-kaina" type="number" min="0" step="0.01" value="0"></label><div class="result" id="plyteles-rez"></div></section>
+<label>Coverage per box, m²<input id="plyteles-deze" type="number" min="0.01" step="0.01" value="1.5"></label>
+<button onclick="skaiciuotiPlyteles()">Calculate</button><label>Price per box, €<input id="plyteles-kaina" type="number" min="0" step="0.01" value="0"></label><div class="result" id="plyteles-rez"></div></section>
 
 <section class="card"><h2>🔎 Product search</h2>
-<label>Ko ieškai?<input id="paieska" type="text" placeholder="Pvz.: laminatas, dažai, telefonas"></label>
+<label>What are you looking for?<input id="paieska" type="text" placeholder="E.g.: laminate, paint, drill"></label>
 <div id="parduotuvės"></div></section>
 
 <section class="card"><h2>🏗️ Concrete</h2>
 <label>Area, m²<input id="betonas-plotas" type="number" min="0" step="0.01" value="10"></label>
-<label>Storis, cm<input id="betonas-storis" type="number" min="0.1" step="0.1" value="10"></label>
-<button onclick="skaiciuotiBetona()">Calculate</button><label>Kubinio metro kaina, €<input id="betonas-kaina" type="number" min="0" step="0.01" value="0"></label><div class="result" id="betonas-rez"></div></section>
+<label>Thickness, cm<input id="betonas-storis" type="number" min="0.1" step="0.1" value="10"></label>
+<button onclick="skaiciuotiBetona()">Calculate</button><label>Price per cubic metre, €<input id="betonas-kaina" type="number" min="0" step="0.01" value="0"></label><div class="result" id="betonas-rez"></div></section>
 
 <section class="card"><h2>🧻 Wallpaper</h2>
-<label>Sienų plotas, m²<input id="tapetai-plotas" type="number" min="0" step="0.01" value="30"></label>
-<label>Vienas rulonas dengia, m²<input id="tapetai-rulonas" type="number" min="0.1" step="0.1" value="5"></label>
-<button onclick="skaiciuotiTapetus()">Calculate</button><label>Rulono kaina, €<input id="tapetai-kaina" type="number" min="0" step="0.01" value="0"></label><div class="result" id="tapetai-rez"></div></section>
+<label>Wall area, m²<input id="tapetai-plotas" type="number" min="0" step="0.01" value="30"></label>
+<label>Coverage per roll, m²<input id="tapetai-rulonas" type="number" min="0.1" step="0.1" value="5"></label>
+<button onclick="skaiciuotiTapetus()">Calculate</button><label>Price per roll, €<input id="tapetai-kaina" type="number" min="0" step="0.01" value="0"></label><div class="result" id="tapetai-rez"></div></section>
 
 <section class="card"><h2>🪟 Flooring</h2>
 <label>Area, m²<input id="grindys-plotas" type="number" min="0" step="0.01" value="20"></label>
-<label>Vienoje pakuotėje, m²<input id="grindys-pakuote" type="number" min="0.01" step="0.01" value="2"></label>
-<button onclick="skaiciuotiGrindis()">Calculate</button><label>Pakuotės kaina, €<input id="grindys-kaina" type="number" min="0" step="0.01" value="0"></label><div class="result" id="grindys-rez"></div></section>
+<label>Coverage per package, m²<input id="grindys-pakuote" type="number" min="0.01" step="0.01" value="2"></label>
+<button onclick="skaiciuotiGrindis()">Calculate</button><label>Price per package, €<input id="grindys-kaina" type="number" min="0" step="0.01" value="0"></label><div class="result" id="grindys-rez"></div></section>
 
 <section class="card"><h2>🕳️ Bored piles</h2>
-<label>Polio skersmuo, cm<input id="poliai-skersmuo" type="number" min="1" step="1" value="30"></label>
-<label>Gylis, m<input id="poliai-gylis" type="number" min="0.1" step="0.1" value="1.5"></label>
-<label>Polių skaičius<input id="poliai-skaicius" type="number" min="1" step="1" value="10"></label>
-<label>Kubinio metro kaina, €<input id="poliai-kaina" type="number" min="0" step="0.01" value="0"></label>
+<label>Pile diameter, cm<input id="poliai-skersmuo" type="number" min="1" step="1" value="30"></label>
+<label>Depth, m<input id="poliai-gylis" type="number" min="0.1" step="0.1" value="1.5"></label>
+<label>Number of piles<input id="poliai-skaicius" type="number" min="1" step="1" value="10"></label>
+<label>Price per cubic metre, €<input id="poliai-kaina" type="number" min="0" step="0.01" value="0"></label>
 <button onclick="skaiciuotiPolius()">Calculate</button><div class="result" id="poliai-rez"></div></section>
 
 <section class="card"><h2>🧱 Bricks</h2>
-<label>Sienos plotas, m²<input id="plytos-plotas" type="number" min="0" step="0.01" value="10"></label>
-<label>Plytų viename m²<input id="plytos-vnt" type="number" min="1" step="1" value="50"></label>
-<label>Vienos plytos kaina, €<input id="plytos-kaina" type="number" min="0" step="0.01" value="0"></label>
+<label>Wall area, m²<input id="plytos-plotas" type="number" min="0" step="0.01" value="10"></label>
+<label>Bricks per m²<input id="plytos-vnt" type="number" min="1" step="1" value="50"></label>
+<label>Price per brick, €<input id="plytos-kaina" type="number" min="0" step="0.01" value="0"></label>
 <button onclick="skaiciuotiPlytas()">Calculate</button><div class="result" id="plytos-rez"></div></section>
 <section class="card"><h2>🎨 Plaster</h2>
 <label>Area, m²<input id="tinkas-plotas" type="number" min="0" step="0.01" value="20"></label>
-<label>Maišo dengimas, m²<input id="tinkas-maisas" type="number" min="0.1" step="0.1" value="4"></label>
-<label>Maišo kaina, €<input id="tinkas-kaina" type="number" min="0" step="0.01" value="0"></label>
+<label>Coverage per bag, m²<input id="tinkas-maisas" type="number" min="0.1" step="0.1" value="4"></label>
+<label>Price per bag, €<input id="tinkas-kaina" type="number" min="0" step="0.01" value="0"></label>
 <button onclick="skaiciuotiTinka()">Calculate</button><div class="result" id="tinkas-rez"></div></section>
 <section class="card"><h2>🏠 Roof</h2>
-<label>Stogo plotas, m²<input id="stogas-plotas" type="number" min="0" step="0.01" value="80"></label>
-<label>Lakšto dengimas, m²<input id="stogas-lakstas" type="number" min="0.1" step="0.1" value="2"></label>
-<label>Lakšto kaina, €<input id="stogas-kaina" type="number" min="0" step="0.01" value="0"></label>
+<label>Roof area, m²<input id="stogas-plotas" type="number" min="0" step="0.01" value="80"></label>
+<label>Coverage per sheet, m²<input id="stogas-lakstas" type="number" min="0.1" step="0.1" value="2"></label>
+<label>Price per sheet, €<input id="stogas-kaina" type="number" min="0" step="0.01" value="0"></label>
 <button onclick="skaiciuotiStoga()">Calculate</button><div class="result" id="stogas-rez"></div></section>
 </main>
 <section class="card" style="max-width:1000px;margin:0 auto 20px"><h2>😄 Joke for craftsmen</h2><p id="anekdotas"></p><button onclick="kitasAnekdotas()">Another joke</button></section>
-<section class="card" style="max-width:1000px;margin:0 auto 20px"><h2>Reklama</h2><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1462567261580029" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script><p><small>Šioje svetainėje gali būti reklama ir partnerių nuorodos. Jei pirksite per partnerio nuorodą, galime gauti komisinį atlygį, o jums kaina nesikeičia.</small></p></section>
+<section class="card" style="max-width:1000px;margin:0 auto 20px"><h2>Advertisement</h2><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1462567261580029" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script><p><small>This site may contain advertising and affiliate links. If you buy through an affiliate link, we may earn a commission at no extra cost to you.</small></p></section>
 <footer>© 2026 Renovation Calculator – Petras</footer>
 <script>
 function skaicius(id){return parseFloat(document.getElementById(id).value.replace(',','.'));}
 function kaina(k,q){const pr=skaicius(k+'-kaina');return pr>0&&q>0?' Cost: about '+(q*pr).toFixed(2)+' €.':'';}
 function rodyti(id,tekstas){document.getElementById(id).textContent=tekstas;}
 function skaiciuotiDazus(){const p=skaicius('dazai-plotas'),d=skaicius('dazai-dengimas'),s=skaicius('dazai-sluoksniai');
- rodyti('dazai-rez',p>0&&d>0&&s>0?'Reikia dažų: '+(p*s/d).toFixed(2)+' L.'+kaina('dazai',p*s/d):'Įvesk teisingus skaičius.');}
+ rodyti('dazai-rez',p>0&&d>0&&s>0?'Paint needed: '+(p*s/d).toFixed(2)+' L.'+kaina('dazai',p*s/d):'Enter correct numbers.');}
 function skaiciuotiGipsa(){const p=skaicius('gipsas-plotas'),l=skaicius('gipsas-lapas');
- rodyti('gipsas-rez',p>0&&l>0?'Reikia GKP lapų: '+Math.ceil(p/l)+'.'+kaina('gipsas',Math.ceil(p/l)):'Įvesk teisingus skaičius.');}
+ rodyti('gipsas-rez',p>0&&l>0?'Plasterboard sheets needed: '+Math.ceil(p/l)+'.'+kaina('gipsas',Math.ceil(p/l)):'Enter correct numbers.');}
 function skaiciuotiLaminata(){const p=skaicius('laminatas-plotas'),pak=skaicius('laminatas-pakuote');
- rodyti('laminatas-rez',p>0&&pak>0?'Reikia laminato pakuočių: '+Math.ceil(p*1.1/pak)+' (with 10% waste allowance).'+kaina('laminatas',Math.ceil(p*1.1/pak)):'Įvesk teisingus skaičius.');}
+ rodyti('laminatas-rez',p>0&&pak>0?'Laminate packages needed: '+Math.ceil(p*1.1/pak)+' (with 10% waste allowance).'+kaina('laminatas',Math.ceil(p*1.1/pak)):'Enter correct numbers.');}
 function skaiciuotiPlyteles(){const p=skaicius('plyteles-plotas'),d=skaicius('plyteles-deze');
- rodyti('plyteles-rez',p>0&&d>0?'Reikia plytelių dėžių: '+Math.ceil(p*1.1/d)+' (with 10% waste allowance).'+kaina('plyteles',Math.ceil(p*1.1/d)):'Įvesk teisingus skaičius.');}
-function skaiciuotiPolius(){const d=skaicius('poliai-skersmuo')/100,g=skaicius('poliai-gylis'),n=skaicius('poliai-skaicius');const v=Math.PI*Math.pow(d/2,2)*g*n*1.1;rodyti('poliai-rez',d>0&&g>0&&n>0?'You need betono: apie '+v.toFixed(2)+' m³ (with 10% waste allowance).'+kaina('poliai',v):'Įvesk teisingus skaičius.');}
+ rodyti('plyteles-rez',p>0&&d>0?'Tile boxes needed: '+Math.ceil(p*1.1/d)+' (with 10% waste allowance).'+kaina('plyteles',Math.ceil(p*1.1/d)):'Enter correct numbers.');}
+function skaiciuotiPolius(){const d=skaicius('poliai-skersmuo')/100,g=skaicius('poliai-gylis'),n=skaicius('poliai-skaicius');const v=Math.PI*Math.pow(d/2,2)*g*n*1.1;rodyti('poliai-rez',d>0&&g>0&&n>0?'Concrete needed: about '+v.toFixed(2)+' m³ (with 10% waste allowance).'+kaina('poliai',v):'Enter correct numbers.');}
 
-function pasidalinti(){const t="Renovation Calculator – kiek medžiagų reikia remontui ir kiek kainuos:";if(navigator.share){navigator.share({title:"Renovation Calculator",text:t,url:location.href});}else{navigator.clipboard.writeText(t+" "+location.href);alert("Nuoroda nukopijuota – įklijuok draugui.");}}
-function spausdinti(){let sarasas="Pirkinių sąrašas\n";document.querySelectorAll(".result").forEach(r=>{if(r.textContent)sarasas+=r.textContent+"\n";});let w=window.open("","_blank");w.document.write("<pre style='font-size:18px'>"+sarasas+"</pre>");w.document.close();w.print();}
+function pasidalinti(){const t="Renovation Calculator – how much material you need and what it costs:";if(navigator.share){navigator.share({title:"Renovation Calculator",text:t,url:location.href});}else{navigator.clipboard.writeText(t+" "+location.href);alert("Link copied – paste it to a friend.");}}
+function spausdinti(){let sarasas="Shopping list\n";document.querySelectorAll(".result").forEach(r=>{if(r.textContent)sarasas+=r.textContent+"\n";});let w=window.open("","_blank");w.document.write("<pre style='font-size:18px'>"+sarasas+"</pre>");w.document.close();w.print();}
 
-function skaiciuotiPlytas(){const a=skaicius('plytos-plotas'),v=skaicius('plytos-vnt');const q=Math.ceil(a*v*1.05);rodyti('plytos-rez',a>0&&v>0?'You need plytų: '+q+' vnt. (with 5% waste allowance).'+kaina('plytos',q):'Įvesk teisingus skaičius.');}
-function skaiciuotiTinka(){const a=skaicius('tinkas-plotas'),m=skaicius('tinkas-maisas');const q=Math.ceil(a*1.1/m);rodyti('tinkas-rez',a>0&&m>0?'You need tinko maišų: '+q+' (with 10% waste allowance).'+kaina('tinkas',q):'Įvesk teisingus skaičius.');}
-function skaiciuotiStoga(){const a=skaicius('stogas-plotas'),l=skaicius('stogas-lakstas');const q=Math.ceil(a*1.1/l);rodyti('stogas-rez',a>0&&l>0?'You need stogo lakštų: '+q+' (with 10% waste allowance).'+kaina('stogas',q):'Įvesk teisingus skaičius.');}
+function skaiciuotiPlytas(){const a=skaicius('plytos-plotas'),v=skaicius('plytos-vnt');const q=Math.ceil(a*v*1.05);rodyti('plytos-rez',a>0&&v>0?'Bricks needed: '+q+' pcs (with 5% waste allowance).'+kaina('plytos',q):'Enter correct numbers.');}
+function skaiciuotiTinka(){const a=skaicius('tinkas-plotas'),m=skaicius('tinkas-maisas');const q=Math.ceil(a*1.1/m);rodyti('tinkas-rez',a>0&&m>0?'Plaster bags needed: '+q+' (with 10% waste allowance).'+kaina('tinkas',q):'Enter correct numbers.');}
+function skaiciuotiStoga(){const a=skaicius('stogas-plotas'),l=skaicius('stogas-lakstas');const q=Math.ceil(a*1.1/l);rodyti('stogas-rez',a>0&&l>0?'Roof sheets needed: '+q+' (with 10% waste allowance).'+kaina('stogas',q):'Enter correct numbers.');}
 function atnaujintiPaieska(){const q=encodeURIComponent(document.getElementById('paieska').value.trim());
  document.getElementById('parduotuvės').innerHTML=
  '<a target="_blank" rel="noopener" href="https://www.senukai.lt/search?q='+q+'">Senukai</a>'+
@@ -130,7 +133,7 @@ function atnaujintiPaieska(){const q=encodeURIComponent(document.getElementById(
 document.getElementById('paieska').addEventListener('input',atnaujintiPaieska);
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 skaiciuotiDazus();skaiciuotiGipsa();skaiciuotiLaminata();skaiciuotiPlyteles();skaiciuotiBetona();skaiciuotiTapetus();skaiciuotiGrindis();skaiciuotiPolius();skaiciuotiPlytas();skaiciuotiTinka();skaiciuotiStoga();atnaujintiPaieska();
-const anekdotai=["Meistras sako: „Čia penkių minučių darbas.“ Po trijų valandų klientas klausia: „Ar jau penkios minutės praėjo?“", "— Kodėl dažytojas nešiojasi kopėčias į parduotuvę? — Nes kainos kyla.", "Remontas baigiasi tada, kai baigiasi pinigai. Arba kantrybė. Kas pirmiau.", "— Kiek kainuos suremontuoti vonią? — Priklauso, ar norite greitai, gerai, ar pigiai. Rinkitės du.", "Vyras žmonai: „Aš pats pakabinsiu lentyną.“ Lentyna: „Laikykitės, bus įdomu.“"];let ai=Math.floor(Math.random()*anekdotai.length);function kitasAnekdotas(){ai=(ai+1)%anekdotai.length;document.getElementById('anekdotas').textContent=anekdotai[ai];}document.getElementById('anekdotas').textContent=anekdotai[ai];
+const anekdotai=["A craftsman says: This is a five-minute job. Three hours later the client asks: Have the five minutes passed yet?","Why does a painter take a ladder to the shop? Because prices keep going up.","A renovation ends when the money runs out. Or the patience. Whichever comes first.","How much to renovate the bathroom? Fast, good, or cheap - pick two.","Husband: I will hang the shelf myself. Shelf: Hold on, this will be interesting."];let ai=Math.floor(Math.random()*anekdotai.length);function kitasAnekdotas(){ai=(ai+1)%anekdotai.length;document.getElementById('anekdotas').textContent=anekdotai[ai];}document.getElementById('anekdotas').textContent=anekdotai[ai];
 </script>
 </body>
 </html>
