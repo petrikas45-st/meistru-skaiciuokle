@@ -4,7 +4,7 @@ function calcLaminatas() {
     let pakuote = parseFloat(document.getElementById("pakuote").value);
     let kaina = parseFloat(document.getElementById("kaina").value);
 
-    if (!plotas || !pakuote || !kaina) {
+    if (!(plotas > 0) || !(pakuote > 0) || !(kaina >= 0)) {
         document.getElementById("rezultatas").innerHTML = "Įvesk visus duomenis.";
         return;
     }
@@ -22,7 +22,7 @@ function calcPlyteles() {
     let deze = parseFloat(document.getElementById("deze").value);
     let kaina = parseFloat(document.getElementById("kaina").value);
 
-    if (!plotas || !deze || !kaina) {
+    if (!(plotas > 0) || !(deze > 0) || !(kaina >= 0)) {
         document.getElementById("rezultatas").innerHTML = "Įvesk visus duomenis.";
         return;
     }
@@ -40,7 +40,7 @@ function calcDazai() {
     let iseiga = parseFloat(document.getElementById("iseiga").value);
     let kaina = parseFloat(document.getElementById("kaina").value);
 
-    if (!plotas || !iseiga || !kaina) {
+    if (!(plotas > 0) || !(iseiga > 0) || !(kaina >= 0)) {
         document.getElementById("rezultatas").innerHTML = "Įvesk visus duomenis.";
         return;
     }
@@ -58,7 +58,7 @@ function calcGipsas() {
     let lapas = parseFloat(document.getElementById("lapas").value);
     let kaina = parseFloat(document.getElementById("kaina").value);
 
-    if (!plotas || !lapas || !kaina) {
+    if (!(plotas > 0) || !(lapas > 0) || !(kaina >= 0)) {
         document.getElementById("rezultatas").innerHTML = "Įvesk visus duomenis.";
         return;
     }
@@ -84,6 +84,3 @@ function siustiUzklausa() {
     document.getElementById("form-rez").innerHTML =
         "Užklausa išsiųsta. Susisieksime.";
 }
-onclick="gtag('event','affiliate_click',{
-'partner':'varle'
-});"

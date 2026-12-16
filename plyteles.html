@@ -25,7 +25,7 @@ footer { text-align:center; padding:20px; color:#777; }
 function skaiciuoti() {
     let plotas = parseFloat(document.getElementById("plotas").value);
     let deze = 1.44; // 1 dėžė plytelių dengia 1.44m²
-    if (!plotas) { alert("Įvesk grindų plotą!"); return; }
+    if (!plotas || plotas <= 0) { alert("Įvesk grindų plotą!"); return; }
     let kiekis = plotas / deze;
     document.getElementById("rezultatas").innerText = "Reikia dėžių: " + Math.ceil(kiekis);
 }
@@ -37,8 +37,8 @@ function skaiciuoti() {
 <header>
     <svg width="180" height="40"><rect x="0" y="10" width="60" height="60" rx="8" fill="#ff7b00"/><path d="M20 25 L40 25 L50 45 L10 45 Z" fill="white"/><text x="80" y="55" font-size="32" fill="#fff">Plytelės</text></svg>
     <nav>
-        <a href="/">Pagrindinis</a>
-        <a href="/meistru-skaiciuokle/">Skaičiuoklės</a>
+        <a href="index.html">Pagrindinis</a>
+        <a href="index.html">Skaičiuoklės</a>
     </nav>
 </header>
 
@@ -59,22 +59,22 @@ function skaiciuoti() {
         <div class="store-list">
 
             <!-- Didžiosios statybinių medžiagų parduotuvės -->
-            <a href="https://www.senukai.lt" target="_blank">Senukai</a>
-            <a href="https://www.ermitazas.lt" target="_blank">Ermitazas</a>
-            <a href="https://www.mokivezi.lt" target="_blank">Moki-Veži</a>
-            <a href="https://www.bauhaus.lt" target="_blank">Bauhaus</a>
-            <a href="https://www.k-rauta.lt" target="_blank">K-Rauta</a>
+            <a href="https://www.senukai.lt" target="_blank" rel="noopener noreferrer">Senukai</a>
+            <a href="https://www.ermitazas.lt" target="_blank" rel="noopener noreferrer">Ermitazas</a>
+            <a href="https://www.mokivezi.lt" target="_blank" rel="noopener noreferrer">Moki-Veži</a>
+            <a href="https://www.bauhaus.lt" target="_blank" rel="noopener noreferrer">Bauhaus</a>
+            <a href="https://www.k-rauta.lt" target="_blank" rel="noopener noreferrer">K-Rauta</a>
 
             <!-- Plytelių ir interjero parduotuvės -->
-            <a href="https://www.iris.lt" target="_blank">Iris</a>
-            <a href="https://www.domusgalerija.lt" target="_blank">Domus Galerija</a>
-            <a href="https://www.parketas.lt" target="_blank">Parketas.lt</a>
-            <a href="https://www.tinklas.lt" target="_blank">Tinklas.lt</a>
-            <a href="https://www.statybuduona.lt" target="_blank">Statybų Duona</a>
+            <a href="https://www.iris.lt" target="_blank" rel="noopener noreferrer">Iris</a>
+            <a href="https://www.domusgalerija.lt" target="_blank" rel="noopener noreferrer">Domus Galerija</a>
+            <a href="https://www.parketas.lt" target="_blank" rel="noopener noreferrer">Parketas.lt</a>
+            <a href="https://www.tinklas.lt" target="_blank" rel="noopener noreferrer">Tinklas.lt</a>
+            <a href="https://www.statybuduona.lt" target="_blank" rel="noopener noreferrer">Statybų Duona</a>
 
             <!-- Papildomos parduotuvės -->
-            <a href="https://www.manoeremontai.lt" target="_blank">Mano Ermontai</a>
-            <a href="https://www.interjeroerdve.lt" target="_blank">Interjero Erdvė</a>
+            <a href="https://www.manoeremontai.lt" target="_blank" rel="noopener noreferrer">Mano Ermontai</a>
+            <a href="https://www.interjeroerdve.lt" target="_blank" rel="noopener noreferrer">Interjero Erdvė</a>
 
         </div>
     </div>

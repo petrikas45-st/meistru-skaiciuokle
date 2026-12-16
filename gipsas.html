@@ -25,7 +25,7 @@ footer { text-align:center; padding:20px; color:#777; }
 function skaiciuoti() {
     let plotas = parseFloat(document.getElementById("plotas").value);
     let lapas = 3; // 1 GKP lapas dengia 3m²
-    if (!plotas) { alert("Įvesk sienos plotą!"); return; }
+    if (!plotas || plotas <= 0) { alert("Įvesk sienos plotą!"); return; }
     let kiekis = plotas / lapas;
     document.getElementById("rezultatas").innerText = "Reikia GKP lapų: " + Math.ceil(kiekis);
 }
@@ -37,8 +37,8 @@ function skaiciuoti() {
 <header>
     <svg width="180" height="40"><rect x="0" y="10" width="60" height="60" rx="8" fill="#ff7b00"/><path d="M20 25 L40 25 L50 45 L10 45 Z" fill="white"/><text x="80" y="55" font-size="32" fill="#fff">Gipsas</text></svg>
     <nav>
-        <a href="/">Pagrindinis</a>
-        <a href="/meistru-skaiciuokle/">Skaičiuoklės</a>
+        <a href="index.html">Pagrindinis</a>
+        <a href="index.html">Skaičiuoklės</a>
     </nav>
 </header>
 
@@ -57,11 +57,11 @@ function skaiciuoti() {
         <p>Statybinių medžiagų parduotuvės:</p>
 
         <div class="store-list">
-            <a href="https://www.senukai.lt" target="_blank">Senukai</a>
-            <a href="https://www.ermitazas.lt" target="_blank">Ermitazas</a>
-            <a href="https://www.mokivezi.lt" target="_blank">Moki-Veži</a>
-            <a href="https://www.bauhaus.lt" target="_blank">Bauhaus</a>
-            <a href="https://www.k-rauta.lt" target="_blank">K-Rauta</a>
+            <a href="https://www.senukai.lt" target="_blank" rel="noopener noreferrer">Senukai</a>
+            <a href="https://www.ermitazas.lt" target="_blank" rel="noopener noreferrer">Ermitazas</a>
+            <a href="https://www.mokivezi.lt" target="_blank" rel="noopener noreferrer">Moki-Veži</a>
+            <a href="https://www.bauhaus.lt" target="_blank" rel="noopener noreferrer">Bauhaus</a>
+            <a href="https://www.k-rauta.lt" target="_blank" rel="noopener noreferrer">K-Rauta</a>
         </div>
     </div>
 
