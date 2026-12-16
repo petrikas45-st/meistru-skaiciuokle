@@ -81,6 +81,7 @@ footer{text-align:center;padding:24px;color:#666}
 <label>Kubinio metro kaina, €<input id="poliai-kaina" type="number" min="0" step="0.01" value="0"></label>
 <button onclick="skaiciuotiPolius()">Skaičiuoti</button><div class="result" id="poliai-rez"></div></section>
 </main>
+<section class="card" style="max-width:1000px;margin:0 auto 20px"><h2>😄 Anekdotas meistrams</h2><p id="anekdotas"></p><button onclick="kitasAnekdotas()">Kitas anekdotas</button></section>
 <section class="card" style="max-width:1000px;margin:0 auto 20px"><h2>Reklama</h2><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1462567261580029" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script><p><small>Šioje svetainėje gali būti reklama ir partnerių nuorodos. Jei pirksite per partnerio nuorodą, galime gauti komisinį atlygį, o jums kaina nesikeičia.</small></p></section>
 <footer>© 2026 Meistrų skaičiuoklė – Petras</footer>
 <script>
@@ -105,6 +106,7 @@ function atnaujintiPaieska(){const q=encodeURIComponent(document.getElementById(
 document.getElementById('paieska').addEventListener('input',atnaujintiPaieska);
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 skaiciuotiDazus();skaiciuotiGipsa();skaiciuotiLaminata();skaiciuotiPlyteles();skaiciuotiBetona();skaiciuotiTapetus();skaiciuotiGrindis();skaiciuotiPolius();atnaujintiPaieska();
+const anekdotai=["Meistras sako: „Čia penkių minučių darbas.“ Po trijų valandų klientas klausia: „Ar jau penkios minutės praėjo?“", "— Kodėl dažytojas nešiojasi kopėčias į parduotuvę? — Nes kainos kyla.", "Remontas baigiasi tada, kai baigiasi pinigai. Arba kantrybė. Kas pirmiau.", "— Kiek kainuos suremontuoti vonią? — Priklauso, ar norite greitai, gerai, ar pigiai. Rinkitės du.", "Vyras žmonai: „Aš pats pakabinsiu lentyną.“ Lentyna: „Laikykitės, bus įdomu.“"];let ai=Math.floor(Math.random()*anekdotai.length);function kitasAnekdotas(){ai=(ai+1)%anekdotai.length;document.getElementById('anekdotas').textContent=anekdotai[ai];}document.getElementById('anekdotas').textContent=anekdotai[ai];
 </script>
 </body>
 </html>
