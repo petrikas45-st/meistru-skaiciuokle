@@ -29,6 +29,12 @@ button{margin-top:16px;padding:12px 20px;border:0;border-radius:8px;background:#
 .result{margin-top:16px;font-size:18px;font-weight:bold}
 a{display:inline-block;margin:6px 8px 0 0;color:#d95f00}
 footer{text-align:center;padding:24px;color:#666}
+.snowflake{position:fixed;top:-10px;color:#fff;pointer-events:none;z-index:9999;animation:fall linear infinite;text-shadow:0 0 5px #aaf}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+body{background:linear-gradient(180deg,#0b2a4a,#14532d)!important;color:#fff}
+.card,section,div{background:rgba(255,255,255,.92);color:#222;border-radius:12px}
+h1{color:#ffd700;text-shadow:0 0 10px #f00}
+button{background:#c0392b;color:#fff;border:0;padding:8px 14px;border-radius:8px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -133,5 +139,11 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch
 skaiciuotiDazus();skaiciuotiGipsa();skaiciuotiLaminata();skaiciuotiPlyteles();skaiciuotiBetona();skaiciuotiTapetus();skaiciuotiGrindis();skaiciuotiPolius();skaiciuotiPlytas();skaiciuotiTinka();skaiciuotiStoga();atnaujintiPaieska();
 const anekdotai=["Meistras sako: „Čia penkių minučių darbas.“ Po trijų valandų klientas klausia: „Ar jau penkios minutės praėjo?“", "— Kodėl dažytojas nešiojasi kopėčias į parduotuvę? — Nes kainos kyla.", "Remontas baigiasi tada, kai baigiasi pinigai. Arba kantrybė. Kas pirmiau.", "— Kiek kainuos suremontuoti vonią? — Priklauso, ar norite greitai, gerai, ar pigiai. Rinkitės du.", "Vyras žmonai: „Aš pats pakabinsiu lentyną.“ Lentyna: „Laikykitės, bus įdomu.“"];let ai=Math.floor(Math.random()*anekdotai.length);function kitasAnekdotas(){ai=(ai+1)%anekdotai.length;document.getElementById('anekdotas').textContent=anekdotai[ai];}document.getElementById('anekdotas').textContent=anekdotai[ai];
 </script>
+<script>
+for(let i=0;i<40;i++){let f=document.createElement('div');f.className='snowflake';f.textContent='❄';f.style.left=Math.random()*100+'vw';f.style.fontSize=(10+Math.random()*20)+'px';f.style.animationDuration=(5+Math.random()*8)+'s';f.style.animationDelay=(-Math.random()*8)+'s';document.body.appendChild(f)}
+function grotiKaledas(){let a=document.getElementById('kaledu-muzika');if(a.paused){a.play()}else{a.pause()}}
+</script>
+<audio id="kaledu-muzika" loop src="https://cdn.pixabay.com/audio/2022/11/25/audio_946b4a4193.mp3"></audio>
+<button onclick="grotiKaledas()" style="position:fixed;bottom:16px;right:16px;z-index:10000">🎄 Muzika / Music</button>
 </body>
 </html>
