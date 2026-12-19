@@ -106,6 +106,11 @@ button{background:#c0392b;color:#fff;border:0;padding:8px 14px;border-radius:8px
 <label>Coverage per sheet, m²<input id="stogas-lakstas" type="number" min="0.1" step="0.1" value="2"></label>
 <label>Price per sheet, €<input id="stogas-kaina" type="number" min="0" step="0.01" value="0"></label>
 <button onclick="skaiciuotiStoga()">Calculate</button><div class="result" id="stogas-rez"></div></section>
+<section class="card"><h2>🛒 Food expenses</h2>
+<label>Number of people<input id="food-people" type="number" min="1" step="1" value="1"></label>
+<label>Per person per day, €<input id="food-day" type="number" min="0" step="0.01" value="10"></label>
+<label>Number of days<input id="food-days" type="number" min="1" step="1" value="30"></label>
+<button onclick="calcFood()">Calculate</button><div class="result" id="food-rez"></div></section>
 </main>
 <section class="card" style="max-width:1000px;margin:0 auto 20px"><h2>😄 Joke for craftsmen</h2><p id="anekdotas"></p><button onclick="kitasAnekdotas()">Another joke</button></section>
 <section class="card" style="max-width:1000px;margin:0 auto 20px"><h2>Advertisement</h2><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1462567261580029" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script><p><small>This site may contain advertising and affiliate links. If you buy through an affiliate link, we may earn a commission at no extra cost to you.</small></p></section>
@@ -152,6 +157,7 @@ function grotiKaledas(){
  function playNote(){let o=kaleduCtx.createOscillator(),g=kaleduCtx.createGain();o.type='sine';o.frequency.value=notes[i%notes.length];g.gain.value=0.08;o.connect(g);g.connect(kaleduCtx.destination);o.start();o.stop(kaleduCtx.currentTime+0.7);i++}
  playNote();kaleduTimer=setInterval(playNote,750);
 }
+function calcFood(){const z=skaicius('food-people'),d=skaicius('food-day'),n=skaicius('food-days');rodyti('food-rez',z>0&&d>=0&&n>0?'Total: '+(z*d*n).toFixed(2)+' €. Per week: '+(z*d*7).toFixed(2)+' €. Per person per month: '+(d*30).toFixed(2)+' €.':'Enter valid numbers.');}
 </script>
 
 

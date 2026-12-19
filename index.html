@@ -104,6 +104,12 @@ button{background:#c0392b;color:#fff;border:0;padding:8px 14px;border-radius:8px
 <label>Lakšto dengimas, m²<input id="stogas-lakstas" type="number" min="0.1" step="0.1" value="2"></label>
 <label>Lakšto kaina, €<input id="stogas-kaina" type="number" min="0" step="0.01" value="0"></label>
 <button onclick="skaiciuotiStoga()">Skaičiuoti</button><div class="result" id="stogas-rez"></div></section>
+<section class="card"><h2>🛒 Maisto išlaidos</h2>
+<label>Žmonių skaičius<input id="maistas-zmones" type="number" min="1" step="1" value="1"></label>
+<label>Vienam žmogui per dieną, €<input id="maistas-diena" type="number" min="0" step="0.01" value="10"></label>
+<label>Dienų skaičius<input id="maistas-dienos" type="number" min="1" step="1" value="30"></label>
+<button onclick="skaiciuotiMaista()">Skaičiuoti</button><div class="result" id="maistas-rez"></div>
+<p><small>Maisto parduotuvės: <a href="https://www.barbora.lt" target="_blank" rel="noopener">Barbora</a> · <a href="https://www.rimi.lt" target="_blank" rel="noopener">Rimi</a> · <a href="https://www.iki.lt" target="_blank" rel="noopener">IKI</a> · <a href="https://www.maxima.lt" target="_blank" rel="noopener">Maxima</a></small></p></section>
 </main>
 <section class="card" style="max-width:1000px;margin:0 auto 20px"><h2>😄 Anekdotas meistrams</h2><p id="anekdotas"></p><button onclick="kitasAnekdotas()">Kitas anekdotas</button></section>
 <section class="card" style="max-width:1000px;margin:0 auto 20px"><h2>Reklama</h2><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1462567261580029" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script><p><small>Šioje svetainėje gali būti reklama ir partnerių nuorodos. Jei pirksite per partnerio nuorodą, galime gauti komisinį atlygį, o jums kaina nesikeičia.</small></p></section>
@@ -125,6 +131,7 @@ function skaiciuotiPolius(){const d=skaicius('poliai-skersmuo')/100,g=skaicius('
 function pasidalinti(){const t="Meistrų skaičiuoklė – kiek medžiagų reikia remontui ir kiek kainuos:";if(navigator.share){navigator.share({title:"Meistrų skaičiuoklė",text:t,url:location.href});}else{navigator.clipboard.writeText(t+" "+location.href);alert("Nuoroda nukopijuota – įklijuok draugui.");}}
 function spausdinti(){let sarasas="Pirkinių sąrašas\n";document.querySelectorAll(".result").forEach(r=>{if(r.textContent)sarasas+=r.textContent+"\n";});let w=window.open("","_blank");w.document.write("<pre style='font-size:18px'>"+sarasas+"</pre>");w.document.close();w.print();}
 
+function skaiciuotiMaista(){const z=skaicius('maistas-zmones'),d=skaicius('maistas-diena'),n=skaicius('maistas-dienos');rodyti('maistas-rez',z>0&&d>=0&&n>0?'Iš viso: '+(z*d*n).toFixed(2)+' €. Per savaitę: '+(z*d*7).toFixed(2)+' €. Vienam žmogui per mėnesį: '+(d*30).toFixed(2)+' €.':'Įvesk teisingus skaičius.');}
 function skaiciuotiPlytas(){const a=skaicius('plytos-plotas'),v=skaicius('plytos-vnt');const q=Math.ceil(a*v*1.05);rodyti('plytos-rez',a>0&&v>0?'Reikės plytų: '+q+' vnt. (su 5 % atsarga).'+kaina('plytos',q):'Įvesk teisingus skaičius.');}
 function skaiciuotiTinka(){const a=skaicius('tinkas-plotas'),m=skaicius('tinkas-maisas');const q=Math.ceil(a*1.1/m);rodyti('tinkas-rez',a>0&&m>0?'Reikės tinko maišų: '+q+' (su 10 % atsarga).'+kaina('tinkas',q):'Įvesk teisingus skaičius.');}
 function skaiciuotiStoga(){const a=skaicius('stogas-plotas'),l=skaicius('stogas-lakstas');const q=Math.ceil(a*1.1/l);rodyti('stogas-rez',a>0&&l>0?'Reikės stogo lakštų: '+q+' (su 10 % atsarga).'+kaina('stogas',q):'Įvesk teisingus skaičius.');}
