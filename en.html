@@ -111,6 +111,20 @@ button{background:#c0392b;color:#fff;border:0;padding:8px 14px;border-radius:8px
 <label>Per person per day, €<input id="food-day" type="number" min="0" step="0.01" value="10"></label>
 <label>Number of days<input id="food-days" type="number" min="1" step="1" value="30"></label>
 <button onclick="calcFood()">Calculate</button><div class="result" id="food-rez"></div></section>
+<section class="card"><h2>🏠 Full renovation estimate</h2>
+<label>Room area, m²<input id="reno-area" type="number" min="0" step="0.01" value="20"></label>
+<label>Materials per m², €<input id="reno-materials" type="number" min="0" step="0.01" value="50"></label>
+<label>Labour per m², €<input id="reno-labour" type="number" min="0" step="0.01" value="40"></label>
+<button onclick="calcReno()">Calculate</button><div class="result" id="reno-rez"></div></section>
+<section class="card"><h2>🔨 Craftsman labour cost</h2>
+<label>Area, m²<input id="labour-area" type="number" min="0" step="0.01" value="20"></label>
+<label>Price per m², €<input id="labour-price" type="number" min="0" step="0.01" value="25"></label>
+<button onclick="calcLabour()">Calculate</button><div class="result" id="labour-rez"></div>
+<p><small>Roughly: painting 8–15 €/m², laminate 12–20 €/m², tiles 25–45 €/m².</small></p></section>
+<section class="card"><h2>💰 How much you save doing it yourself</h2>
+<label>Materials, €<input id="diy-materials" type="number" min="0" step="0.01" value="1000"></label>
+<label>Craftsman labour, €<input id="diy-labour" type="number" min="0" step="0.01" value="800"></label>
+<button onclick="calcDiy()">Calculate</button><div class="result" id="diy-rez"></div></section>
 </main>
 <section class="card" style="max-width:1000px;margin:0 auto 20px"><h2>😄 Joke for craftsmen</h2><p id="anekdotas"></p><button onclick="kitasAnekdotas()">Another joke</button></section>
 <section class="card" style="max-width:1000px;margin:0 auto 20px"><h2>Advertisement</h2><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1462567261580029" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script><p><small>This site may contain advertising and affiliate links. If you buy through an affiliate link, we may earn a commission at no extra cost to you.</small></p></section>
@@ -158,6 +172,9 @@ function grotiKaledas(){
  playNote();kaleduTimer=setInterval(playNote,750);
 }
 function calcFood(){const z=skaicius('food-people'),d=skaicius('food-day'),n=skaicius('food-days');rodyti('food-rez',z>0&&d>=0&&n>0?'Total: '+(z*d*n).toFixed(2)+' €. Per week: '+(z*d*7).toFixed(2)+' €. Per person per month: '+(d*30).toFixed(2)+' €.':'Enter valid numbers.');}
+function calcReno(){const a=skaicius('reno-area'),m=skaicius('reno-materials'),d=skaicius('reno-labour');rodyti('reno-rez',a>0?'Materials: '+(a*m).toFixed(2)+' €. Labour: '+(a*d).toFixed(2)+' €. Total: '+(a*(m+d)).toFixed(2)+' €.':'Enter valid numbers.');}
+function calcLabour(){const a=skaicius('labour-area'),k=skaicius('labour-price');rodyti('labour-rez',a>0?'Labour cost: about '+(a*k).toFixed(2)+' €.':'Enter valid numbers.');}
+function calcDiy(){const m=skaicius('diy-materials'),d=skaicius('diy-labour');rodyti('diy-rez',m>=0&&d>=0?'Doing it yourself: '+m.toFixed(2)+' €. With a craftsman: '+(m+d).toFixed(2)+' €. You save '+d.toFixed(2)+' €.':'Enter valid numbers.');}
 </script>
 
 

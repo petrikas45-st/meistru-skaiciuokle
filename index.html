@@ -110,6 +110,20 @@ button{background:#c0392b;color:#fff;border:0;padding:8px 14px;border-radius:8px
 <label>Dienų skaičius<input id="maistas-dienos" type="number" min="1" step="1" value="30"></label>
 <button onclick="skaiciuotiMaista()">Skaičiuoti</button><div class="result" id="maistas-rez"></div>
 <p><small>Maisto parduotuvės: <a href="https://www.barbora.lt" target="_blank" rel="noopener">Barbora</a> · <a href="https://www.rimi.lt" target="_blank" rel="noopener">Rimi</a> · <a href="https://www.iki.lt" target="_blank" rel="noopener">IKI</a> · <a href="https://www.maxima.lt" target="_blank" rel="noopener">Maxima</a></small></p></section>
+<section class="card"><h2>🏠 Viso remonto sąmata</h2>
+<label>Kambario plotas, m²<input id="remontas-plotas" type="number" min="0" step="0.01" value="20"></label>
+<label>Medžiagos 1 m², €<input id="remontas-medziagos" type="number" min="0" step="0.01" value="50"></label>
+<label>Meistro darbas 1 m², €<input id="remontas-darbas" type="number" min="0" step="0.01" value="40"></label>
+<button onclick="skaiciuotiRemonta()">Skaičiuoti</button><div class="result" id="remontas-rez"></div></section>
+<section class="card"><h2>🔨 Meistro darbų kaina</h2>
+<label>Plotas, m²<input id="darbas-plotas" type="number" min="0" step="0.01" value="20"></label>
+<label>Kaina už 1 m², €<input id="darbas-kaina" type="number" min="0" step="0.01" value="25"></label>
+<button onclick="skaiciuotiDarba()">Skaičiuoti</button><div class="result" id="darbas-rez"></div>
+<p><small>Apytiksliai: dažymas 8–15 €/m², laminatas 12–20 €/m², plytelės 25–45 €/m².</small></p></section>
+<section class="card"><h2>💰 Kiek sutaupysi pats darydamas</h2>
+<label>Medžiagos, €<input id="pats-medziagos" type="number" min="0" step="0.01" value="1000"></label>
+<label>Meistro darbas, €<input id="pats-darbas" type="number" min="0" step="0.01" value="800"></label>
+<button onclick="skaiciuotiPats()">Skaičiuoti</button><div class="result" id="pats-rez"></div></section>
 </main>
 <section class="card" style="max-width:1000px;margin:0 auto 20px"><h2>😄 Anekdotas meistrams</h2><p id="anekdotas"></p><button onclick="kitasAnekdotas()">Kitas anekdotas</button></section>
 <section class="card" style="max-width:1000px;margin:0 auto 20px"><h2>Reklama</h2><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1462567261580029" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script><p><small>Šioje svetainėje gali būti reklama ir partnerių nuorodos. Jei pirksite per partnerio nuorodą, galime gauti komisinį atlygį, o jums kaina nesikeičia.</small></p></section>
@@ -157,6 +171,9 @@ function grotiKaledas(){
  function playNote(){let o=kaleduCtx.createOscillator(),g=kaleduCtx.createGain();o.type='sine';o.frequency.value=notes[i%notes.length];g.gain.value=0.08;o.connect(g);g.connect(kaleduCtx.destination);o.start();o.stop(kaleduCtx.currentTime+0.7);i++}
  playNote();kaleduTimer=setInterval(playNote,750);
 }
+function skaiciuotiRemonta(){const a=skaicius('remontas-plotas'),m=skaicius('remontas-medziagos'),d=skaicius('remontas-darbas');rodyti('remontas-rez',a>0?'Medžiagos: '+(a*m).toFixed(2)+' €. Darbas: '+(a*d).toFixed(2)+' €. Iš viso: '+(a*(m+d)).toFixed(2)+' €.':'Įvesk teisingus skaičius.');}
+function skaiciuotiDarba(){const a=skaicius('darbas-plotas'),k=skaicius('darbas-kaina');rodyti('darbas-rez',a>0?'Darbo kaina: apie '+(a*k).toFixed(2)+' €.':'Įvesk teisingus skaičius.');}
+function skaiciuotiPats(){const m=skaicius('pats-medziagos'),d=skaicius('pats-darbas');rodyti('pats-rez',m>=0&&d>=0?'Pats darydamas mokėsi '+m.toFixed(2)+' €. Su meistru '+(m+d).toFixed(2)+' €. Sutaupysi '+d.toFixed(2)+' €.':'Įvesk teisingus skaičius.');}
 </script>
 
 
