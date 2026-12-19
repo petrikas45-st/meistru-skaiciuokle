@@ -125,6 +125,14 @@ button{background:#c0392b;color:#fff;border:0;padding:8px 14px;border-radius:8px
 <label>Materials, €<input id="diy-materials" type="number" min="0" step="0.01" value="1000"></label>
 <label>Craftsman labour, €<input id="diy-labour" type="number" min="0" step="0.01" value="800"></label>
 <button onclick="calcDiy()">Calculate</button><div class="result" id="diy-rez"></div></section>
+<section class="card"><h2>✈️ Trip cost</h2>
+<label>Number of people<input id="trip-people" type="number" min="1" step="1" value="2"></label>
+<label>Number of days<input id="trip-days" type="number" min="1" step="1" value="7"></label>
+<label>Travel per person, €<input id="trip-travel" type="number" min="0" step="0.01" value="150"></label>
+<label>Stay per night, €<input id="trip-stay" type="number" min="0" step="0.01" value="60"></label>
+<label>Food per person per day, €<input id="trip-food" type="number" min="0" step="0.01" value="30"></label>
+<button onclick="calcTrip()">Calculate</button><div class="result" id="trip-rez"></div>
+<p><small>Real prices: <a href="https://www.skyscanner.net" target="_blank" rel="noopener">Skyscanner – flights</a> · <a href="https://www.booking.com" target="_blank" rel="noopener">Booking – hotels</a> · <a href="https://www.airbnb.com" target="_blank" rel="noopener">Airbnb</a></small></p></section>
 </main>
 <section class="card" style="max-width:1000px;margin:0 auto 20px"><h2>😄 Joke for craftsmen</h2><p id="anekdotas"></p><button onclick="kitasAnekdotas()">Another joke</button></section>
 <section class="card" style="max-width:1000px;margin:0 auto 20px"><h2>Advertisement</h2><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1462567261580029" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script><p><small>This site may contain advertising and affiliate links. If you buy through an affiliate link, we may earn a commission at no extra cost to you.</small></p></section>
@@ -175,6 +183,7 @@ function calcFood(){const z=skaicius('food-people'),d=skaicius('food-day'),n=ska
 function calcReno(){const a=skaicius('reno-area'),m=skaicius('reno-materials'),d=skaicius('reno-labour');rodyti('reno-rez',a>0?'Materials: '+(a*m).toFixed(2)+' €. Labour: '+(a*d).toFixed(2)+' €. Total: '+(a*(m+d)).toFixed(2)+' €.':'Enter valid numbers.');}
 function calcLabour(){const a=skaicius('labour-area'),k=skaicius('labour-price');rodyti('labour-rez',a>0?'Labour cost: about '+(a*k).toFixed(2)+' €.':'Enter valid numbers.');}
 function calcDiy(){const m=skaicius('diy-materials'),d=skaicius('diy-labour');rodyti('diy-rez',m>=0&&d>=0?'Doing it yourself: '+m.toFixed(2)+' €. With a craftsman: '+(m+d).toFixed(2)+' €. You save '+d.toFixed(2)+' €.':'Enter valid numbers.');}
+function calcTrip(){const z=skaicius('trip-people'),d=skaicius('trip-days'),k=skaicius('trip-travel'),n=skaicius('trip-stay'),m=skaicius('trip-food');const total=z*k+n*d+z*m*d;rodyti('trip-rez',z>0&&d>0?'Total: about '+total.toFixed(2)+' €. Per person: '+(total/z).toFixed(2)+' €.':'Enter valid numbers.');}
 </script>
 
 
